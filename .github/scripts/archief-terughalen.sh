@@ -2,6 +2,7 @@
 set -euo pipefail
 
 # Archief terughalen (eenmalig, 1 dec 2026, Vibe Work; akkoord Marlijn in de chat).
+# V2: git-identiteit ingesteld voor de commit (runner heeft geen standaardidentiteit).
 # Haalt alles wat in DEZE repo (eetboek-dev) gemaakt is (v62/v63, 15-16 nov 2026)
 # terug UIT DE GIT-HISTORIE en zet het complete archief op de eigen branch "archief":
 #   echt/  = de echte gebruikers-app (io, Gebruikers-branch)
@@ -51,6 +52,8 @@ Dit mapje is archief: niets lives, niets hoeft onderhouden te worden.
 EOF
 
 cd "$REPO"
+git config user.name "kliktest-bot"
+git config user.email "actions@github.com"
 git switch --orphan archief
 git rm -rf --quiet . 2>/dev/null || true
 cp -a "$UIT"/. .
