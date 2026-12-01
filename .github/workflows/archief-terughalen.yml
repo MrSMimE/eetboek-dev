@@ -1,0 +1,26 @@
+# Archief terughalen (eenmalig, 1 dec 2026, Vibe Work) - akkoord Marlijn in de chat.
+# Draait op een gewone GitHub-runner (ubuntu), geen laptop nodig: het archief komt
+# uit de eigen git-historie van deze repo en wordt op de eigen branch "archief" gezet.
+# Start via de groene Run-knop OF via een push van ARCHIEF-SEINTJE.
+name: Archief terughalen (eenmalig)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [Test]
+    paths: [ARCHIEF-SEINTJE]
+
+permissions:
+  contents: write
+
+jobs:
+  archief:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Archief terughalen
+        shell: bash
+        run: bash .github/scripts/archief-terughalen.sh
